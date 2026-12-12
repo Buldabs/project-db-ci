@@ -16,7 +16,7 @@ describe('Уровень 1. Ограничения моделей', () => {
   test('1. создаёт пользователя с валидными данными', async () => {
     const u = await User.create({ name: 'Иван', email: 'ivan@test.com' });
     expect(u.id).toBeDefined();
-    expect(u.role).toBe('admin');
+    expect(u.role).toBe('customer');
   });
 
   test('2. отклоняет пользователя с невалидным email', async () => {
