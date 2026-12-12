@@ -1,8 +1,25 @@
-name: Test CI
-on: [push, workflow_dispatch]
+name: Node.js Database CI
+
+on: 
+  push:
+  workflow_dispatch:
+
 jobs:
-  build:
+  validate-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
-      - name: Say Hello
-        run: echo "Hello, GitHub!"
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: make lint
